@@ -1,0 +1,43 @@
+﻿<Border x:Class="InnkrDiagPortal.View.UpdateConfigDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:hc="https://handyorg.github.io/handycontrol"
+        xmlns:vm="clr-namespace:InnkrDiagPortal.ViewModel"
+        CornerRadius="10"
+        Width="400"
+        Height="250"
+        Background="White">
+    <Border.DataContext>
+        <x:Static Member="vm:UpdateVM.Instance" />
+    </Border.DataContext>
+
+    <Grid>
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" >
+            <TextBlock Text="Update to the eBike" FontSize="20" Margin="0 0 0 30" HorizontalAlignment="Center"></TextBlock>
+            <!--百分比-->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0 0 0 30">
+                <TextBlock Text="{Binding ConfigProgressBarValue}" FontSize="40" FontWeight="Black" VerticalAlignment="Bottom" Margin="0 0 5 0" Foreground="#00BEBE"></TextBlock>
+                <TextBlock Text="%" FontSize="20" VerticalAlignment="Bottom" Foreground="#00BEBE"></TextBlock>
+            </StackPanel>
+            <!--进度条-->
+            <ProgressBar Style="{DynamicResource ProgressBarFlat}" Width="250" Value="{Binding ConfigProgressBarValue}" Margin="0 0 0 20"></ProgressBar>
+
+            <TextBlock Text="{Binding TxtReminderWriteToDeviceText}" FontSize="14"  HorizontalAlignment="Center"></TextBlock>
+
+        </StackPanel>
+
+        <Button 
+            Width="22"
+            Height="22"
+            Command="hc:ControlCommands.Close"
+            Style="{StaticResource ButtonIcon}"
+            Foreground="{DynamicResource PrimaryBrush}"
+            hc:IconElement.Geometry="{StaticResource ErrorGeometry}"
+            Padding="0"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Top"
+            Visibility="{Binding UpdateConfigDialogVisibility}"
+            Margin="0,4,4,0"/>
+
+    </Grid>
+</Border>

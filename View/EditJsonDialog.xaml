@@ -1,0 +1,150 @@
+﻿<Window x:Class="InnkrDiagPortal.View.EditJsonDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+        xmlns:hc="https://handyorg.github.io/handycontrol"
+        xmlns:vm="clr-namespace:InnkrDiagPortal.ViewModel"
+        xmlns:Utilities="clr-namespace:InnkrDiagPortal.Utilities"
+        Title="Edit json"
+        Height="800"
+        Width="1320"
+        MinWidth="1320"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.DataContext>
+        <x:Static Member="vm:EngineerVM.Instance" />
+    </Window.DataContext>
+
+    <Grid Background="#FFFCFCFC" Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+        </Grid.RowDefinitions>
+        
+        <TextBlock Text="Edit json" FontSize="20" Margin="0 0 0 10" HorizontalAlignment="Left"></TextBlock>
+
+        <DataGrid Grid.Row="1" x:Name="myDataGrid" 
+                  AutoGenerateColumns="False"
+                  CanUserResizeColumns="True"
+                  IsReadOnly="False"
+                  SelectionMode="Extended"
+                  Background="White"
+                  ItemsSource="{Binding Source={x:Static Utilities:FileUtil.Instance}, Path= DataGridItems}"
+                  RowHeight="40"
+                  HorizontalAlignment="Stretch"
+                  ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                  ScrollViewer.VerticalScrollBarVisibility="Auto">
+
+            <DataGrid.Resources>
+                <Style x:Key="DataGridHeaderStyle" TargetType="DataGridColumnHeader">
+                    <Setter Property="FontSize" Value="10"/>
+                    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                    <Setter Property="VerticalContentAlignment" Value="Center"/>
+                    <Setter Property="Padding" Value="2"/>
+                </Style>
+            </DataGrid.Resources>
+
+            <DataGrid.Columns>
+                <!-- 1. MSGName -->
+                <DataGridTextColumn Header="MSGName" Width="150" Binding="{Binding MSGName}" />
+
+                <!-- 2. MSGID -->
+                <DataGridTextColumn Header="MSGID" Width="80" Binding="{Binding MSGID}" />
+
+                <!-- 3. DataType -->
+                <DataGridTextColumn Header="DataType" Width="90" Binding="{Binding DataType}" />
+
+                <!-- 4. ByteLen -->
+                <DataGridTextColumn Header="ByteLen" Width="70" Binding="{Binding ByteLen}" />
+
+                <!-- 5. Offset -->
+                <DataGridTextColumn Header="Offset" Width="70" Binding="{Binding Offset}" />
+
+                <!-- 6. Factor -->
+                <DataGridTextColumn Header="Factor" Width="70" Binding="{Binding Factor}" />
+
+                <!-- 7. Min -->
+                <DataGridTextColumn Header="Min" Width="70" Binding="{Binding Min}" />
+
+                <!-- 8. Max -->
+                <DataGridTextColumn Header="Max" Width="70" Binding="{Binding Max}" />
+
+                <!-- 9. Unit -->
+                <DataGridTextColumn Header="Unit" Width="60" Binding="{Binding Unit}" />
+
+                <!-- 10. AccessType -->
+                <DataGridTextColumn Header="AccessType" Width="90" Binding="{Binding AccessType}" />
+
+                <!-- 11. Data -->
+                <DataGridTextColumn Header="Data" Width="100" Binding="{Binding Data}" />
+
+                <!-- 12. Read -->
+                <DataGridCheckBoxColumn Header="Read" Width="60" 
+                                        Binding="{Binding IsReadSelected, Mode=TwoWay}">
+                    <DataGridCheckBoxColumn.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="HorizontalAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridCheckBoxColumn.CellStyle>
+                </DataGridCheckBoxColumn>
+
+                <!-- 13. Write -->
+                <DataGridCheckBoxColumn Header="Write" Width="60" 
+                                        Binding="{Binding IsWriteSelected, Mode=TwoWay}">
+                    <DataGridCheckBoxColumn.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="HorizontalAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridCheckBoxColumn.CellStyle>
+                </DataGridCheckBoxColumn>
+
+                <!-- 14. IsWrited -->
+                <DataGridCheckBoxColumn Header="IsWrited" Width="75" 
+                        Binding="{Binding IsWriteSuccess, Mode=TwoWay}">
+                    <DataGridCheckBoxColumn.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="HorizontalAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridCheckBoxColumn.CellStyle>
+                </DataGridCheckBoxColumn>
+
+                <!-- 15. IsRead -->
+                <DataGridCheckBoxColumn Header="IsRead" Width="70" Binding="{Binding IsReadSuccess, Mode=TwoWay}">
+                    <DataGridCheckBoxColumn.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="HorizontalAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridCheckBoxColumn.CellStyle>
+                </DataGridCheckBoxColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0 10 0 0">
+            <Button
+                VerticalAlignment="Bottom"
+                Command="{Binding Source={x:Static Utilities:FileUtil.Instance}, Path= SaveJson2Command}"
+                Content="Save Configure File"
+                Height="30"
+                Margin="0 0 10 0"
+                hc:BorderElement.CornerRadius="10"
+                FontWeight="SemiBold"
+                Background="#00BEBE"
+                Foreground="White"
+                BorderBrush="#00BEBE"
+                HorizontalAlignment="Center"/>
+            <Button
+                VerticalAlignment="Bottom"
+                Content="Read from Device"
+                Command="{Binding Source={x:Static Utilities:FileUtil.Instance}, Path= ReadFromDeviceCommand}"
+                Height="30"
+                Margin="0 0 10 0"
+                hc:BorderElement.CornerRadius="10"
+                FontWeight="SemiBold"
+                Background="#00BEBE"
+                Foreground="White"
+                BorderBrush="#00BEBE"
+                HorizontalAlignment="Center"/>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,76 @@
+﻿<Border x:Class="InnkrDiagPortal.View.Setting"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:hc="https://handyorg.github.io/handycontrol"
+        xmlns:vm="clr-namespace:InnkrDiagPortal.ViewModel"
+        xmlns:services="clr-namespace:InnkrDiagPortal.Services"
+        CornerRadius="10"
+        Width="500"
+        Height="200"
+        Background="White"
+        Padding="20">
+
+    <Border.DataContext>
+        <vm:NavigationVM />
+    </Border.DataContext>
+
+    <!-- 主 Grid 用于两行两列 -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- 内容层 -->
+        <Grid Margin="0,0,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="150"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- 第一行：Language -->
+            <TextBlock Grid.Row="0" Grid.Column="0"
+                       Text="Language"
+                       FontSize="14"
+                       Foreground="#666"
+                       VerticalAlignment="Center"/>
+            <hc:ComboBox Grid.Row="0" Grid.Column="1"
+                         Width="200"
+                         Height="35"
+                         ItemsSource="{Binding Source={x:Static services:GlobalAppService.Instance}, Path=LanguageList}"
+                         SelectedItem="{Binding Source={x:Static services:GlobalAppService.Instance}, Path=LanguageSelectedItem}" 
+                         HorizontalAlignment="Left"/>
+
+            <!-- 第二行：Dev Mode -->
+            <TextBlock Grid.Row="1" Grid.Column="0"
+                       Text="Dev Mode"
+                       FontSize="14"
+                       Foreground="#666"
+                       VerticalAlignment="Center"
+                       Margin="0,10,0,0"/>
+            <CheckBox Grid.Row="1" Grid.Column="1"
+                      Content="Enable Developer Console"
+                      IsChecked="{Binding Source={x:Static services:GlobalAppService.Instance}, Path=DevMode}"
+                      VerticalAlignment="Center"
+                      Margin="0,10,0,0"
+                      HorizontalAlignment="Left"/>
+        </Grid>
+
+        <!-- 关闭按钮层，放在内容之上 -->
+        <Button Width="22" Height="22" 
+                Command="hc:ControlCommands.Close" 
+                Style="{StaticResource ButtonIcon}" 
+                Foreground="{DynamicResource PrimaryBrush}" 
+                hc:IconElement.Geometry="{StaticResource ErrorGeometry}" 
+                Padding="0" 
+                Cursor="Hand"
+                HorizontalAlignment="Right" 
+                VerticalAlignment="Top"/>
+    </Grid>
+</Border>

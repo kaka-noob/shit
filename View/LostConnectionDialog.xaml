@@ -1,0 +1,68 @@
+﻿<Border x:Class="InnkrDiagPortal.View.LostConnectionDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:hc="https://handyorg.github.io/handycontrol"
+        xmlns:vm="clr-namespace:InnkrDiagPortal.ViewModel"
+        xmlns:services="clr-namespace:InnkrDiagPortal.Services;assembly=InnkrDiagPortal"
+        CornerRadius="10"
+        Width="450"
+        Height="300"
+        Background="#fbfbfb"
+        Padding="20">
+
+    <Border.DataContext>
+        <x:Static Member="vm:LostConnectionVM.Instance" />
+    </Border.DataContext>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 标题 -->
+        <TextBlock Text="{Binding TitleText}"
+                   FontSize="22"
+                   FontWeight="Bold"
+                   Foreground="#333"
+                   HorizontalAlignment="Center"
+                   Margin="0,30,0,20"/>
+
+        <!-- 说明文字 -->
+        <TextBlock Grid.Row="1"
+                   Text="Please select COM Port"
+                   FontSize="14"
+                   HorizontalAlignment="Left"
+                   Margin="60,15,0,0"/>
+
+        <!-- 下拉框 -->
+        <hc:ComboBox Grid.Row="2"
+                     x:Name="ComPortComboBox"
+                     Width="290"
+                     Height="30"
+                     ItemsSource="{Binding Source={x:Static services:GlobalAppService.Instance}, Path=CobSerialPortList}"
+                    SelectedIndex="{Binding Source={x:Static services:GlobalAppService.Instance}, Path=CobSerialPortIndex, Mode=TwoWay}"
+                    SelectedItem="{Binding Source={x:Static services:GlobalAppService.Instance}, Path=CobSerialPortText,Mode=TwoWay}"
+                     HorizontalAlignment="Left"
+                     Margin="60,25,0,0">
+
+        </hc:ComboBox>
+
+        <!-- 连接按钮 -->
+        <Button Grid.Row="3"
+                   Width="290"
+                   Height="30"
+                   hc:BorderElement.CornerRadius="10"
+                   FontWeight="SemiBold"
+                   Background="#00BEBE"
+                   Foreground="White"
+                   HorizontalAlignment="Left"
+                    Margin="60,25,0,0"
+                    Cursor="Hand"
+                    Command="{Binding Source={x:Static services:GlobalAppService.Instance}, Path=ConnectionCommand}"
+                    Content="{Binding Source={x:Static services:GlobalAppService.Instance}, Path=BtnConnectContent}"/>
+        <Button Width="22" Height="22" Command="hc:ControlCommands.Close" Cursor="Hand" Style="{StaticResource ButtonIcon}" Foreground="{DynamicResource PrimaryBrush}" hc:IconElement.Geometry="{StaticResource ErrorGeometry}" Padding="0" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,4,4,0"/>
+    </Grid>
+</Border>

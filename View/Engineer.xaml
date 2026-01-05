@@ -1,0 +1,109 @@
+﻿<UserControl x:Class="InnkrDiagPortal.View.Engineer"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:vm="clr-namespace:InnkrDiagPortal.ViewModel"
+             xmlns:hc="https://handyorg.github.io/handycontrol"
+             xmlns:Utilities="clr-namespace:InnkrDiagPortal.Utilities"
+             mc:Ignorable="d"
+             d:DesignHeight="600"
+             d:DesignWidth="622"
+             Style="{StaticResource Page_Style}">
+
+    <UserControl.DataContext>
+        <x:Static Member="vm:EngineerVM.Instance" />
+    </UserControl.DataContext>
+
+    <Grid>
+        <Border Background="#FCFCFC"
+        CornerRadius="10"
+        Margin="0,10,15,10">
+            <Grid Margin="15">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"></RowDefinition>
+                    <RowDefinition Height="*"></RowDefinition>
+                </Grid.RowDefinitions>
+                <Grid  VerticalAlignment="Top" Grid.Row="0">
+                    <TextBlock Text="Engineer" FontSize="20"  HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                </Grid>
+                <StackPanel Margin="50 50 50 0" Grid.Row="1" >
+                    <TextBlock 
+                        Margin="0 30 0 30" 
+                        Text="Update Configuation" 
+                        FontSize="16" 
+                        FontWeight="Bold"  
+                        HorizontalAlignment="Left" 
+                        VerticalAlignment="Center"/>
+                    <hc:Card BorderThickness="0" Effect="{DynamicResource EffectShadow2}" Margin="0 0 0 0">
+                        <!--Card 的内容部分-->
+                        <Border CornerRadius="10"  Height="Auto">
+                            <StackPanel >
+
+                                <StackPanel 
+                                    Margin="40"
+                                    Orientation="Horizontal"
+                                    VerticalAlignment="Bottom"
+                                    HorizontalAlignment="Left">
+                                    <!--path-->
+                                    <StackPanel VerticalAlignment="Bottom">
+                                        <TextBlock 
+                                            Margin="0 0 0 10" 
+                                            Text="Select Configuration file" 
+                                            FontSize="16"   
+                                            HorizontalAlignment="Left" 
+                                            VerticalAlignment="Center"/>
+
+                                        <StackPanel 
+                                            Orientation="Horizontal"
+                                            VerticalAlignment="Center"
+                                            HorizontalAlignment="Center">
+                                            <TextBox 
+                                                Text="{Binding Source={x:Static Utilities:FileUtil.Instance}, Path=TxtJsonFilePathText, Mode=TwoWay}"
+                                                Width="400"
+                                                Height="30"
+                                                Margin="0 0 20 0">
+                                            </TextBox>
+                                            <Button
+                                                Content="Path"
+                                                Command="{Binding Source={x:Static Utilities:FileUtil.Instance}, Path=LoadJsonCommand}"
+                                                MinWidth="80"
+                                                Height="30"
+                                                hc:BorderElement.CornerRadius="10"
+                                                FontWeight="SemiBold"
+                                                Background="White"
+                                                Foreground="#00BEBE"
+                                                BorderBrush="#00BEBE"
+                                                HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                    <!--arrow-->
+                                    <Grid Width="30" Height="30" Margin="30 0 30 0" VerticalAlignment="Bottom"></Grid>
+
+                                    <!--update-->
+                                    <StackPanel Width="200" VerticalAlignment="Bottom" Orientation="Horizontal">
+                                        <Button
+                                            VerticalAlignment="Bottom"
+                                            Content="Edit"
+                                            Command="{Binding OpenEditJsonDialogCommand}"
+                                            Height="30"
+                                            Width="200"
+                                            hc:BorderElement.CornerRadius="10"
+                                            FontWeight="SemiBold"
+                                            Background="#00BEBE"
+                                            Foreground="White"
+                                            BorderBrush="#00BEBE"
+                                            HorizontalAlignment="Center"/>
+
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </hc:Card>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+    </Grid>
+</UserControl>

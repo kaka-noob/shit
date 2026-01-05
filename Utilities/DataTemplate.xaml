@@ -1,0 +1,30 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vm="clr-namespace:InnkrDiagPortal.ViewModel"
+                    xmlns:view="clr-namespace:InnkrDiagPortal.View">
+
+    <DataTemplate DataType="{x:Type vm:HomeVM}">
+        <view:Home />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:ConfigurationVM}">
+        <view:Configuration />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:DiagnosticVM}">
+        <view:Diagnostic />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:UpdateVM}">
+        <view:Update />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:ManufactureVM}">
+        <view:Manufacture />
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:EngineerVM}">
+        <view:Engineer />
+    </DataTemplate>
+    
+</ResourceDictionary>

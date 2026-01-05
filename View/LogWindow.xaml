@@ -1,0 +1,15 @@
+﻿<Window x:Class="InnkrDiagPortal.View.LogWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Developer Console"
+        Width="800" Height="500"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Background="#1E1E1E">
+        <ListBox ItemsSource="{Binding Logs}"
+                 Background="#1E1E1E"
+                 Foreground="White"
+                 FontFamily="Consolas"
+                 BorderThickness="0"/>
+    </Grid>
+</Window>
